@@ -107,6 +107,7 @@ class ListModeTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(id=expected["id"]):
                     result = await client.call_tool("get_email", {"id": expected["id"]})
                     self.assertFalse(result.is_error)
+                    print(result)
                     self.assertEqual(result.structured_content, expected)
 
     async def test_errors_then_recovery(self):
